@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gethuk Mama | Jajanan singkong buatan rumah</title>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--tua:#3b2314;--coklat:#6f4423;--karamel:#b9783f;--susu:#ead7bd;--kelapa:#fbf6ee}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Nunito,sans-serif;background:var(--kelapa);color:var(--tua);line-height:1.6}
+h1,h2,h3{font-family:'Young Serif',Georgia,serif;font-weight:400;line-height:1.2}
+header{background:var(--tua);color:var(--kelapa);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;padding:16px 6%}
+header b{font-family:'Young Serif',serif;font-size:1.3rem}
+nav a{color:var(--susu);text-decoration:none;margin-right:16px}
+section{padding:56px 6%}
+.hero{background:var(--coklat);color:var(--kelapa);display:flex;flex-wrap:wrap;align-items:center;gap:40px}
+.hero>div:first-child{flex:1 1 300px}
+h1{font-size:clamp(2.4rem,6vw,4rem);margin-bottom:16px}
+h2{font-size:2rem;margin-bottom:24px}
+.btn{display:inline-block;background:var(--susu);color:var(--tua);border:0;border-radius:8px;padding:12px 22px;font:700 1rem Nunito,sans-serif;text-decoration:none;cursor:pointer;margin-top:20px}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.item{border-top:10px solid var(--c);background:#fff;padding:20px;border-radius:0 0 12px 12px}
+.item strong{display:block;margin-top:8px;font-size:1.2rem}
+.item .btn{background:var(--coklat);color:var(--kelapa)}
+#pesan{background:var(--susu)}
+ul{list-style:none;max-width:460px}
+li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--karamel)}
+li button{border:0;background:none;color:var(--coklat);cursor:pointer;font-weight:700}
+#pesan .btn{background:var(--tua);color:var(--kelapa)}
+footer{background:var(--tua);color:var(--susu);padding:28px 6%}
+a:focus-visible,button:focus-visible{outline:3px solid var(--karamel);outline-offset:2px}
+
+/* ===== ANIMASI ===== */
+@keyframes naik{from{opacity:0;translate:0 32px}}
+@keyframes turun{from{opacity:0;translate:0 -100%}}
+@keyframes jatuh{from{opacity:0;translate:0 -70px}}
+@keyframes ayun{50%{translate:0 -12px}}
+@keyframes geser{from{opacity:0;translate:-24px 0}}
+@keyframes denyut{50%{scale:1.05}}
+header{animation:turun .6s ease-out backwards}
+.hero h1{animation:naik .8s .2s backwards}
+.hero p{animation:naik .8s .4s backwards}
+.hero .btn{animation:naik .8s .6s backwards,denyut 2.4s 1.6s infinite}
+.reveal{opacity:0}
+.reveal.muncul{opacity:1;animation:naik .7s backwards}
+li{animation:geser .4s backwards}
+.item{transition:translate .3s,box-shadow .3s}
+.item:hover{translate:0 -8px;box-shadow:0 12px 24px #3b231433}
+.btn{transition:scale .2s,filter .2s}
+.btn:hover{scale:1.06;filter:brightness(1.1)}
+.btn:active{scale:.95}
+nav a{display:inline-block;transition:translate .2s,color .2s}
+nav a:hover{translate:0 -3px;color:#fff}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .reveal{opacity:1}
+}
+
+/* ===== HALAMAN TERPISAH ===== */
+body{min-height:100vh;display:flex;flex-direction:column}
+section{flex:1}
+section:not(.aktif){display:none}
+.hero{align-content:center}
+nav a.dipilih{color:#fff;border-bottom:3px solid var(--karamel)}
+
+/* ===== TOMBOL & PANEL CHECKOUT ===== */
+.item .btn{display:block;width:100%;margin:10px 0 0}
+.item .btn.wa{background:#1f6b45}
+#panel{position:sticky;bottom:0;margin-top:24px;background:var(--susu);padding:20px;border-radius:12px;box-shadow:0 -6px 24px #3b231444;max-height:70vh;overflow:auto}
+#panel ul{max-width:none}
+#panel .btn{background:var(--tua);color:var(--kelapa);margin:12px 8px 0 0}
+
+/* ===== TOMBOL - DAN + ===== */
+#panel li{align-items:center;flex-wrap:wrap;animation:none}
+.atur{display:inline-flex;align-items:center;gap:10px;margin-left:8px}
+.atur b{min-width:24px;text-align:center}
+#panel .atur button{width:34px;height:34px;border-radius:50%;background:var(--coklat);color:var(--kelapa);font-size:1.3rem;line-height:1}
+
+/* ===== TOMBOL HAPUS ===== */
+#panel li .hapus{margin-left:12px;color:#a12a1f;text-decoration:underline}
+
+/* ===== FOTO BERANDA & TENTANG ===== */
+.foto{display:block;width:100%;max-width:460px;aspect-ratio:4/3;object-fit:cover;border-radius:16px;background:var(--susu);color:var(--tua)}
+.hero .foto{flex:1 1 260px}
+#tentang .foto{margin-bottom:20px}
+
+/* ===== ANIMASI FOTO ===== */
+@keyframes muncul-foto{from{opacity:0;scale:.85;translate:0 32px}}
+.hero .foto{animation:muncul-foto .9s .3s backwards,ayun 4s 1.4s ease-in-out infinite}
+#tentang .foto{animation:muncul-foto .9s backwards}
+.foto{transition:scale .4s,box-shadow .4s}
+.foto:hover{scale:1.04;box-shadow:0 16px 32px #3b231455}
+@media (prefers-reduced-motion:reduce){
+  .foto{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<header>
+  <b>Gethuk Mama</b>
+  <nav><a href="#beranda">Beranda</a><a href="#menu">Menu</a><a href="#tentang">Tentang</a></nav>
+</header>
+
+<section class="hero" id="beranda">
+  <div>
+    <h1>Gethuk lembut, rasa rumah Mama</h1>
+    <p>Dibuat dari singkong pilihan, gula jawa asli, dan kelapa parut segar</p>
+    <a class="btn" href="#menu">Lihat menu</a>
+  </div>
+  <img class="foto" src="gethuk.jpg" alt="Foto gethuk (gethuk.jpg)">
+</section>
+
+<section id="menu">
+  <h2>Menu kami</h2>
+  <div class="menu" id="daftar"></div>
+  <div id="panel" hidden>
+    <h3>Keranjang kamu</h3>
+    <ul id="keranjang"></ul>
+    <p id="total"></p>
+    <button class="btn" onclick="checkout()">Checkout lewat WhatsApp</button>
+    <button class="btn" onclick="tutup()">Tutup</button>
+  </div>
+</section>
+
+<section id="tentang">
+  <h2>Tentang Gethuk Mama</h2>
+  <img class="foto" src="gethuk.jpg" alt="Foto toko (gambar/tentang.jpg)">
+  <p style="max-width:60ch">Gethuk Mama menghadirkan jajanan tradisional yang dibuat segar setiap hari. Cocok untuk camilan keluarga, arisan, pengajian, maupun acara kantor</p>
+</section>
+
+<footer>Gethuk Mama Buka setiap hari, 07.00–17.00 WIB</footer>
+
+<script>
+// ===== GANTI BAGIAN INI =====
+const NOMOR_WA = "6281542352178"; // nomor WhatsApp toko, awali 62
+const PRODUK = [
+  {nama:"Gethuk Original", ket:"Singkong dan kelapa parut, isi 10", harga:12000, c:"#ead7bd"},
+  {nama:"Gethuk Gula Jawa", ket:"Manis legit gula aren, isi 10", harga:14000, c:"#6f4423"},
+  {nama:"Gethuk Coklat", ket:"Rasa coklat dengan taburan meses, isi 10", harga:15000, c:"#3b2314"},
+  {nama:"Gethuk Mix", ket:"Campur semua rasa, isi 20", harga:27000, c:"#b9783f"}
+];
+// ============================
+const rp = n => "Rp" + n.toLocaleString("id-ID");
+const jumlah = PRODUK.map(() => 0);
+const total = () => PRODUK.reduce((t,p,i) => t + p.harga * jumlah[i], 0);
+
+document.getElementById("daftar").innerHTML = PRODUK.map((p,i) =>
+  `<div class="item" style="--c:${p.c}"><h3>${p.nama}</h3><p>${p.ket}</p><strong>${rp(p.harga)}</strong><button class="btn" onclick="ubah(${i},1)">Tambahkan ke keranjang</button> <button class="btn wa" onclick="chat(${i})">Chat WhatsApp</button></div>`
+).join("");
+
+function ubah(i, n){
+  jumlah[i] = Math.max(0, jumlah[i] + n);
+  tampil(jumlah.some(q => q));
+}
+function tutup(){ document.getElementById("panel").hidden = true; }
+const pilihan = () => PRODUK.map((p,i) => ({...p, i, q: jumlah[i]})).filter(p => p.q);
+const hitung = () => pilihan().reduce((t,p) => t + p.harga * p.q, 0);
+function tampil(buka){
+  document.getElementById("keranjang").innerHTML = pilihan().map(p =>
+    `<li><span>${p.nama}</span><span>${rp(p.harga*p.q)} <span class="atur"><button onclick="ubah(${p.i},-1)" aria-label="Kurangi ${p.nama}">−</button><b>${p.q}</b><button onclick="ubah(${p.i},1)" aria-label="Tambah ${p.nama}">+</button></span> <button class="hapus" onclick="ubah(${p.i},-jumlah[${p.i}])" aria-label="Hapus ${p.nama}">Hapus</button></span></li>`).join("");
+  document.getElementById("total").textContent = "Total: " + rp(hitung());
+  document.getElementById("panel").hidden = !buka;
+}
+const keWA = teks => window.open(`https://wa.me/${NOMOR_WA}?text=${encodeURIComponent(teks)}`, "_blank");
+function checkout(){
+  const daftar = pilihan().map(p => `- ${p.nama} x${p.q}`).join("\n");
+  keWA(`Halo Gethuk Mama, saya mau pesan:\n${daftar}\nTotal: ${rp(hitung())}`);
+}
+function chat(i){ keWA(`Halo Gethuk Mama, saya mau tanya tentang ${PRODUK[i].nama}`); }
+
+// ===== ANIMASI SAAT DIGULIR =====
+const pengamat = new IntersectionObserver(daftar => daftar.forEach(e => {
+  if(e.isIntersecting){ e.target.classList.add("muncul"); pengamat.unobserve(e.target); }
+}), {threshold:0.15});
+document.querySelectorAll("section:not(.hero) h2, .item, #tentang p, footer").forEach(el => {
+  el.classList.add("reveal");
+  pengamat.observe(el);
+});
+
+// ===== PINDAH HALAMAN =====
+function bukaHalaman(){
+  const semua = [...document.querySelectorAll("section")];
+  const tujuan = semua.find(s => "#" + s.id === location.hash) || semua[0];
+  semua.forEach(s => s.classList.toggle("aktif", s === tujuan));
+  document.querySelectorAll("nav a").forEach(a => a.classList.toggle("dipilih", a.hash === "#" + tujuan.id));
+  window.scrollTo({top:0, behavior:"instant"});
+}
+window.addEventListener("hashchange", bukaHalaman);
+bukaHalaman();
+</script>
+</body>
+</html>
